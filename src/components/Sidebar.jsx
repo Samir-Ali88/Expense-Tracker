@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { Home, Info, ListOrdered, PieChart, Plus, User } from 'lucide-react';
+import SoloLogo from './SoloLogo';
 
 export default function Sidebar({ onAddClick, displayName, email }) {
   const navItems = [
@@ -17,17 +18,10 @@ export default function Sidebar({ onAddClick, displayName, email }) {
           to="/"
           className="flex items-center gap-3 mb-8 group focus:outline-none"
         >
-          <div className="w-10 h-10 rounded-xl btn-primary flex items-center justify-center font-bold text-lg tracking-wider">
-            S
-          </div>
-          <div className="leading-tight">
-            <h1 className="text-lg font-bold tracking-[0.14em] text-ink-dark dark:text-ink-light group-hover:opacity-90 transition-opacity">
-              SOLO
-            </h1>
-            <p className="text-[11px] font-medium tracking-wide text-ink-darkMuted dark:text-ink-muted">
-              Expense Tracker
-            </p>
-          </div>
+          <SoloLogo size={40} showGlow />
+          <h1 className="text-base font-bold tracking-tight text-ink-dark dark:text-ink-light group-hover:opacity-90 transition-opacity">
+            Expense Tracker
+          </h1>
         </Link>
 
         <button

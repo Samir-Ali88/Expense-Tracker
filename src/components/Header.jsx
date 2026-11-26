@@ -1,56 +1,31 @@
 import { Link } from 'react-router-dom';
-import { CloudOff, RefreshCw, Wifi } from 'lucide-react';
-import { APP_CONFIG } from '../utils/appConfig';
+import { Moon, Sun } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import SoloLogo from './SoloLogo';
 
-export default function Header({ isOnline, hasPendingSync }) {
+export default function Header() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
-    <header className="sticky top-0 z-30 backdrop-blur-md bg-[#F4F7FF]/75 dark:bg-[#0a0a0f]/80 border-b border-black/5 dark:border-white/[0.06]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <Link
-          to="/"
-          className="flex items-center gap-2.5 md:hidden group focus:outline-none"
-        >
-          <div className="w-8 h-8 rounded-xl btn-primary flex items-center justify-center font-bold text-sm tracking-wider">
-            S
-          </div>
-          <span className="text-lg font-bold tracking-[0.14em] text-ink-dark dark:text-ink-light group-hover:opacity-90 transition-opacity">
-            SOLO
+    <header className="md:hidden sticky top-0 z-30 border-b border-black/[0.06] dark:border-white/[0.08] bg-white/75 dark:bg-[#0a0a0f]/90 backdrop-blur-xl">
+      <div className="flex items-center justify-between px-4 py-3">
+        <Link to="/" className="flex items-center gap-2.5 group focus:outline-none">
+          <SoloLogo size={32} showGlow={false} />
+          <span className="text-base font-bold tracking-tight text-ink-dark dark:text-ink-light group-hover:opacity-90 transition-opacity">
+            Expense Tracker
           </span>
         </Link>
 
-        <div className="hidden md:block">
-          <p className="text-xs uppercase tracking-[0.18em] text-ink-darkMuted dark:text-ink-muted">
-            {APP_CONFIG.tagline}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {!isOnline ? (
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-status-warning/15 text-status-warning border border-status-warning/30"
-              aria-live="polite"
-            >
-              <CloudOff className="w-3.5 h-3.5" />
-              Offline
-            </span>
-          ) : hasPendingSync ? (
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-accent/15 text-accent border border-accent/30"
-              aria-live="polite"
-            >
-              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-              Syncing
-            </span>
-          ) : (
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-status-good/10 text-status-good border border-status-good/25"
-              aria-live="polite"
-            >
-              <Wifi className="w-3.5 h-3.5" />
-              Online
-            </span>
-          )}
-        </div>
+        {toggleTheme && (
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="w-9 h-9 rounded-xl flex items-center justify-center border border-black/10 dark:border-white/10 text-ink-dark dark:text-ink-light hover:bg-black/5 dark:hover:bg-white/[0.06] transition-colors"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+        )}
       </div>
     </header>
   );

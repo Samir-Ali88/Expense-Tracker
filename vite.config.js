@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
       manifest: {
-        name: 'NoirLedger — Personal Expense Tracker',
-        short_name: 'NoirLedger',
+        name: 'SOLO — Personal Expense Tracker',
+        short_name: 'SOLO',
         description: 'Private, mobile-first personal expense tracker with offline support.',
         theme_color: '#0A1128',
         background_color: '#000000',

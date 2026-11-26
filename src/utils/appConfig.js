@@ -1,6 +1,6 @@
 // Edit the placeholders below to customize app branding and About page info.
 export const APP_CONFIG = {
-  appName: 'NoirLedger',
+  appName: 'SOLO',
   tagline: 'Private daily expense clarity',
   version: '1.0.0',
   creator: {

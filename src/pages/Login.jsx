@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { isFirebaseConfigured } from '../services/firebase';
 import { APP_CONFIG } from '../utils/appConfig';
+import SoloLogo from '../components/SoloLogo';
 
 export default function Login() {
   const { login, googleLogin } = useAuth();
@@ -48,14 +49,14 @@ export default function Login() {
         />
         <div className="glass-card p-7 sm:p-8">
           <div className="text-center mb-7">
-            <div className="w-12 h-12 rounded-2xl btn-primary mx-auto mb-4 flex items-center justify-center font-serif font-bold text-xl">
-              N
+            <div className="flex justify-center mb-4">
+              <SoloLogo size={52} showGlow />
             </div>
             <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-ink-dark dark:text-ink-light">
               Welcome back
             </h1>
             <p className="text-sm text-ink-darkMuted dark:text-ink-muted mt-1">
-              Sign in to {APP_CONFIG.appName}
+             Sign in to Expense tracker
             </p>
           </div>
 
