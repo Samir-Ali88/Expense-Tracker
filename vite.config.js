@@ -7,10 +7,10 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
+      includeAssets: ['solo-logo.png'],
       manifest: {
-        name: 'SOLO — Personal Expense Tracker',
-        short_name: 'SOLO',
+        name: 'Expense Tracker',
+        short_name: 'Expense Tracker',
         description: 'Private, mobile-first personal expense tracker with offline support.',
         theme_color: '#0A1128',
         background_color: '#000000',
@@ -19,9 +19,9 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         icons: [
-          { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          { src: '/solo-logo.png', sizes: '192x192', type: 'image/png' },
+          { src: '/solo-logo.png', sizes: '512x512', type: 'image/png' },
+          { src: '/solo-logo.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
         ]
       },
       workbox: {
